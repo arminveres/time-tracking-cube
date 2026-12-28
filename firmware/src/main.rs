@@ -140,6 +140,9 @@ async fn log_accel(mut aclm: adxl345_eh_driver::Driver<I2c<'static, I2C1, Async>
     info!("Running Acceleration Task");
 
     loop {
+        // Wait first, so that every path through the loop yields to the other tasks.
+        Timer::after_secs(1).await;
+
         let raw_accel = aclm.get_accel_raw().unwrap();
         let accel = time_tracking::Accel {
             x: raw_accel.0,
@@ -150,7 +153,6 @@ async fn log_accel(mut aclm: adxl345_eh_driver::Driver<I2c<'static, I2C1, Async>
 
         // info!("ADXL345: x: {}, y: {}, z: {}", accel.0, accel.1, accel.2);
         // info!("Side: {}", current_side as u8);
-        // Timer::after_secs(1).await;
 
         if current_side == starting_side {
             continue;
@@ -165,7 +167,5 @@ async fn log_accel(mut aclm: adxl345_eh_driver::Driver<I2c<'static, I2C1, Async>
 
         info!("New Entry: {}s on side {}", entry.duration, entry.side);
         // TODO(aver): Create an entry on the filesystem
-
-        Timer::after_secs(1).await;
     }
 }
