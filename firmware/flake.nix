@@ -22,7 +22,7 @@
             gcc-arm-embedded
             minicom
             mold-wrapped
-            probe-rs
+            probe-rs-tools
             gdb
             pkg-config
             sccache
