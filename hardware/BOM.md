@@ -34,16 +34,18 @@ All dimensions are in mm. Model: [`cube.FCStd`](./cube.FCStd) (FreeCAD 1.1).
 - The SD module above has a 3.3 V regulator and is specified for 5 V on VCC. Feed it from `VBUS`.
 - The firmware has no button support yet, so no GPIO pins are assigned to the buttons.
 
-## Planned changes for battery power
+## Planned changes
 
 The tables above describe the current model, which is USB powered. The cube will run on battery, so do not
 print the case as final yet. See [`docs/main.md`](../docs/main.md) for the reasons and open points.
 
 - **Microcontroller:** replace the Pico W with a SuperMini nRF52840 (nice!nano compatible, about 33 × 18 seller
   dimensions). It needs a new mount and USB cutout. Measure the board first, because clones differ.
+- **Buttons:** use 4 instead of 2 (up, down, backward, forward). The case needs two more holes, and each button is
+  28.1 long, so check the clearance inside.
 - **Battery:** add a single-cell 3.7 V LiPo and a mount for it. The SuperMini has an onboard charger. Capacity and
   dimensions are not chosen.
-- **SD module:** 5 V from `VBUS` is not available on battery. Use a 3.3 V module, or remove the SD card and store
+- **SD module (TODO: remove or keep):** 5 V from `VBUS` is not available on battery. Use a 3.3 V module, or remove the SD card and store
   entries in internal flash.
 
 ## Changing the model
